@@ -39,6 +39,26 @@
             margin: 0;
             padding: .35rem .9rem;
         }
+
+        .est-pendiente {
+            background: #fbf4e6;
+            color: #8a5a00;
+        }
+
+        .est-confirmada {
+            background: #e6f2ea;
+            color: #1f6b45;
+        }
+
+        .est-atendida {
+            background: #e8f0f8;
+            color: #2d5b8a;
+        }
+
+        .est-cancelada {
+            background: #f6e3e3;
+            color: #b3261e;
+        }
     </style>
 
 </head>
@@ -55,8 +75,8 @@
                 <li><a href="{{ route('inicio') }}">Inicio</a></li>
                 <li><a href="{{ route('pacientes.index') }}">Pacientes</a></li>
                 @if (auth()->user()->tieneRol('administrador'))
-                    <li><a href="{{ route('usuarios.index') }}">Usuarios</a></li>
-                    <li><a href="{{ route('personal-medico.index') }}">Personal médico</a></li>
+                <li><a href="{{ route('usuarios.index') }}">Usuarios</a></li>
+                <li><a href="{{ route('personal-medico.index') }}">Personal médico</a></li>
                 @endif
                 <li><a href="#">Citas</a></li>
                 <li><a href="#">Atenciones</a></li>
