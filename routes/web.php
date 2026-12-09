@@ -5,6 +5,7 @@ use App\Http\Controllers\PersonalMedicoController;
 use App\Http\Controllers\SesionController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\CitaController;
+use App\Http\Controllers\AgendaController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -50,9 +51,13 @@ Route::middleware('auth')->group(function () {
     Route::resource('pacientes', PacienteController::class)
         ->only(['index', 'show']);
     
+    //citas
     Route::patch('citas/{cita}/estado',
         [CitaController::class, 'cambiarEstado']
     )->name('citas.estado');
     Route::resource('citas', CitaController::class)
         ->only(['index', 'show']);
+
+    //agenda
+    Route::get('agenda', [AgendaController::class, 'index'])->name('agenda');
 });

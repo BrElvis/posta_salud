@@ -32,6 +32,7 @@
     <a href="{{ route('personal-medico.edit', $medico) }}"
         role="button">Editar</a>
     <a href="{{ route('personal-medico.index') }}">Volver al listado</a>
+    <a href="{{ route('agenda', ['medico' => $medico->id]) }}" role="button">Ver agenda</a>
     <form method="POST" action="{{ route('personal-medico.estado', $medico) }}"
         onsubmit="return confirm('¿Cambiar el estado de este profesional?')">
         @csrf
